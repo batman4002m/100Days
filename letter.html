@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نامه ۱۰۰ روزگی ❤️</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Tahoma,sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#e600ee,#e600ee);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+            overflow:auto;
+        }
+
+        .card{
+            width:900px;
+            max-width:95%;
+            background:#fff;
+            border-radius:25px;
+            padding:40px;
+            box-shadow:0 15px 40px rgba(0,0,0,.15);
+        }
+
+        h1{
+            text-align:center;
+            color:#ff4f81;
+            margin-bottom:25px;
+            font-size:38px;
+        }
+
+        #text{
+            white-space:pre-wrap;
+            line-height:2.2;
+            font-size:21px;
+            color:#15008b;
+            min-height:420px;
+        }
+
+        .cursor{
+            animation:blink .8s infinite;
+        }
+
+        @keyframes blink{
+            50%{opacity:0;}
+        }
+
+        #hug{
+            display:none;
+            margin:30px auto 0;
+            padding:15px 40px;
+            border:none;
+            border-radius:15px;
+            background:#ff4f81;
+            color:white;
+            font-size:20px;
+            cursor:pointer;
+        }
+
+        #next{
+            display:none;
+            margin:20px auto 0;
+            padding:15px 40px;
+            border:none;
+            border-radius:15px;
+            background:#ff85a2;
+            color:white;
+            font-size:20px;
+            cursor:pointer;
+        }
+
+        .heart{
+            position:fixed;
+            font-size:24px;
+            pointer-events:none;
+            animation:fly 3s linear forwards;
+        }
+
+        @keyframes fly{
+            from{
+                transform:translateY(0) scale(.8);
+                opacity:1;
+            }
+            to{
+                transform:translateY(-600px) scale(2);
+                opacity:0;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>💌 نامه ۱۰۰ روزگیمون</h1>
+
+<div id="text"></div>
+
+<button id="hug">🫂 بغل مجازی</button>
+
+<button id="next" onclick="location.href='timer.html'">
+⏳ دیدن  زمان رابطمون میو
+</button>
+
+</div>
+
+<script>
+
+const message = `
+
+سلام عشق قشنگم... ❤️
+
+امروز دقیقاً صد روز از روزی میگذره که
+داستان قشنگ ما شروع شد.
+
+شاید توی این صد روز،
+هم خندیدیم،
+هم ناراحت شدیم،
+هم بحث کردیم،
+هم قهر کردیم...
+
+ولی یه چیز هیچوقت تغییر نکرد...
+
+اونم دوست داشتن تو بود.
+
+مرسی که کنارمی...
+مرسی که باعث شدی این صد روز،
+به یکی از قشنگ‌ترین خاطره‌های زندگیم تبدیل بشه.
+
+امیدوارم یه روز،
+به جای جشن گرفتن صد روز،
+کنار هم هزارمین روز،
+ده هزارمین روز،
+و تمام روزهای زندگیمون رو جشن بگیریم...
+
+تو برای من فقط یه آدم نیستی...
+
+تو آرامشمی...
+لبخندمی...
+دلیل خوشحال شدنمی...
+
+و هر روز بیشتر از دیروز دوستت دارم.
+
+۱۰۰ روز گذشت...
+
+ولی حس من نسبت به تو،
+هر روز بیشتر شده...
+
+دوستت دارم...
+بی‌نهایت... ❤️🫂
+ببخشید یکم دیر شد:) میو
+`;
+
+let i=0;
+const text=document.getElementById("text");
+
+function type(){
+
+    if(i<message.length){
+
+        text.innerHTML=message.substring(0,i)+"<span class='cursor'>|</span>";
+
+        i++;
+
+        window.scrollTo(0,document.body.scrollHeight);
+
+        setTimeout(type,35);
+
+    }else{
+
+        text.innerHTML=message;
+
+        document.getElementById("hug").style.display="block";
+
+    }
+
+}
+
+type();
+
+document.getElementById("hug").onclick=function(){
+
+    for(let i=0;i<40;i++){
+
+        let heart=document.createElement("div");
+
+        heart.className="heart";
+
+        heart.innerHTML=Math.random()>0.5?"❤️":"💖";
+
+        heart.style.left=Math.random()*100+"vw";
+
+        heart.style.top="100vh";
+
+        heart.style.animationDuration=(2+Math.random()*2)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),3500);
+
+    }
+
+    this.innerHTML="❤️ بغلت کردم ❤️";
+
+    document.getElementById("next").style.display="block";
+
+}
+
+</script>
+
+</body>
+
+</html>

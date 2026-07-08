@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدیه‌ای برای تو ❤️</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Tahoma,sans-serif;
+        }
+
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            overflow:hidden;
+            background:linear-gradient(135deg,#ffb6c1,#ffdbe9);
+        }
+
+        .card{
+            width:90%;
+            max-width:650px;
+            text-align:center;
+            background:rgba(255,255,255,.96);
+            padding:45px;
+            border-radius:25px;
+            box-shadow:0 15px 40px rgba(0,0,0,.18);
+            animation:fade 1s ease;
+            z-index:2;
+        }
+
+        h1{
+            color:#ff4f81;
+            font-size:42px;
+            margin-bottom:20px;
+        }
+
+        p{
+            font-size:21px;
+            color:#555;
+            line-height:2;
+            margin-bottom:35px;
+        }
+
+        button{
+            padding:18px 55px;
+            font-size:22px;
+            border:none;
+            border-radius:16px;
+            background:#ff4f81;
+            color:white;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            transform:scale(1.08);
+            background:#ff2f6d;
+        }
+
+        .heart{
+            position:absolute;
+            color:#ff5f91;
+            font-size:22px;
+            animation:float linear infinite;
+            opacity:.45;
+            user-select:none;
+        }
+
+        @keyframes float{
+            from{
+                transform:translateY(110vh) rotate(0deg);
+            }
+            to{
+                transform:translateY(-120px) rotate(360deg);
+            }
+        }
+
+        @keyframes fade{
+            from{
+                opacity:0;
+                transform:translateY(25px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>❤️ سلام عشق من ❤️</h1>
+
+    <p>
+        یه هدیه کوچیک برات آماده کردم...<br>
+        امیدوارم تا آخرش همراه من باشی. 🥹💖
+    </p>
+
+    <button onclick="startGift()">
+        🎁 شروع هدیه
+    </button>
+
+</div>
+
+<script>
+
+function startGift(){
+
+    document.body.style.transition="1s";
+    document.body.style.opacity="0";
+
+    setTimeout(function(){
+
+        window.location.href="game.html";
+
+    },1000);
+
+}
+
+for(let i=0;i<35;i++){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+
+    heart.innerHTML=Math.random()>0.5?"❤️":"💖";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+    heart.style.animationDelay=Math.random()*5+"s";
+
+    heart.style.fontSize=(18+Math.random()*20)+"px";
+
+    document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+
+</html>

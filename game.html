@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی کوچولو ❤️</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Tahoma,sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#ffd6e8,#fff5f8);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .card{
+            width:90%;
+            max-width:850px;
+            background:white;
+            border-radius:25px;
+            padding:35px;
+            box-shadow:0 15px 40px rgba(0,0,0,.15);
+            text-align:center;
+        }
+
+        h1{
+            color:#ff4f81;
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#666;
+            margin-bottom:30px;
+            font-size:18px;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:15px;
+        }
+
+        .box{
+            height:110px;
+            border-radius:18px;
+            background:#ffb6c1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:40px;
+            cursor:pointer;
+            transition:.3s;
+            user-select:none;
+        }
+
+        .box:hover{
+            transform:scale(1.05);
+        }
+
+        #message{
+            margin-top:30px;
+            font-size:24px;
+            color:#ff4f81;
+            font-weight:bold;
+        }
+
+        #next{
+            display:none;
+            margin-top:25px;
+            padding:15px 40px;
+            border:none;
+            border-radius:15px;
+            background:#ff4f81;
+            color:white;
+            font-size:20px;
+            cursor:pointer;
+        }
+
+        #next:hover{
+            transform:scale(1.05);
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎮 یه بازی کوچولو</h1>
+
+<p>
+یکی از مربع‌ها قلب رو قایم کرده...<br>
+پیداش کن تا هدیه‌ات رو ببینی ❤️
+</p>
+
+<div class="grid" id="grid"></div>
+
+<div id="message"></div>
+
+<button id="next" onclick="location.href='letter.html'">
+💌 برو به نامه
+</button>
+
+</div>
+
+<script>
+
+const grid = document.getElementById("grid");
+const winner = Math.floor(Math.random()*12);
+
+for(let i=0;i<12;i++){
+
+    const box=document.createElement("div");
+    box.className="box";
+    box.innerHTML="🎁";
+
+    box.onclick=function(){
+
+        if(box.classList.contains("done")) return;
+
+        box.classList.add("done");
+
+        if(i===winner){
+
+            box.innerHTML="❤️";
+            box.style.background="#ff4f81";
+
+            document.getElementById("message").innerHTML=
+            "🎉 آفرین عشق من! قلب رو پیدا کردی.";
+
+            document.getElementById("next").style.display="inline-block";
+
+        }else{
+
+            box.innerHTML="❌";
+            box.style.background="#ddd";
+
+            setTimeout(function(){
+
+                box.innerHTML="🎁";
+                box.style.background="#ffb6c1";
+
+            },700);
+
+        }
+
+    }
+
+    grid.appendChild(box);
+
+}
+
+</script>
+
+</body>
+
+</html>

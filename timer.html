@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>تایمر رابطه ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e8,#fff5fa);
+    overflow:hidden;
+}
+
+.card{
+
+    width:900px;
+    max-width:95%;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    text-align:center;
+
+}
+
+h1{
+
+    color:#ff4f81;
+    margin-bottom:15px;
+    font-size:40px;
+
+}
+
+.subtitle{
+
+    color:#666;
+    font-size:20px;
+    margin-bottom:35px;
+
+}
+
+.timer{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+
+}
+
+.box{
+
+    background:#fff0f5;
+    border-radius:20px;
+    padding:20px;
+
+}
+
+.number{
+
+    font-size:42px;
+    color:#ff4f81;
+    font-weight:bold;
+
+}
+
+.label{
+
+    margin-top:10px;
+    color:#555;
+    font-size:18px;
+
+}
+
+.end{
+
+    margin-top:35px;
+    color:#ff4f81;
+    font-size:24px;
+    line-height:2;
+
+}
+
+.heart{
+
+    position:absolute;
+    color:#ff6b9b;
+    animation:float linear infinite;
+    opacity:.4;
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(100vh);
+
+}
+
+to{
+
+transform:translateY(-120px);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️ تایمر رابطه ما ❤️</h1>
+
+<div class="subtitle">
+از اولین روزی که کنار هم شدیم...
+</div>
+
+<div class="timer">
+
+<div class="box">
+<div class="number" id="years">0</div>
+<div class="label">سال</div>
+</div>
+
+<div class="box">
+<div class="number" id="months">0</div>
+<div class="label">ماه</div>
+</div>
+
+<div class="box">
+<div class="number" id="days">0</div>
+<div class="label">روز</div>
+</div>
+
+<div class="box">
+<div class="number" id="hours">0</div>
+<div class="label">ساعت</div>
+</div>
+
+<div class="box">
+<div class="number" id="minutes">0</div>
+<div class="label">دقیقه</div>
+</div>
+
+<div class="box">
+<div class="number" id="seconds">0</div>
+<div class="label">ثانیه</div>
+</div>
+
+</div>
+
+<div class="end">
+
+هر ثانیه که میگذره...<br>
+
+یه ثانیه بیشتر عاشقتم... ❤️🫂
+
+</div>
+
+</div>
+
+<script>
+
+// ❤️ تاریخ شروع رابطه رو اینجا تغییر بده
+const startDate = new Date("2026-03-26T21:17:00");
+
+function updateTimer(){
+
+const now = new Date();
+
+let years = now.getFullYear()-startDate.getFullYear();
+
+let months = now.getMonth()-startDate.getMonth();
+
+let days = now.getDate()-startDate.getDate();
+
+if(days<0){
+
+months--;
+
+const lastMonth = new Date(now.getFullYear(),now.getMonth(),0);
+
+days += lastMonth.getDate();
+
+}
+
+if(months<0){
+
+years--;
+
+months+=12;
+
+}
+
+const diff = now-startDate;
+
+const hours = Math.floor(diff/(1000*60*60))%24;
+
+const minutes = Math.floor(diff/(1000*60))%60;
+
+const seconds = Math.floor(diff/1000)%60;
+
+document.getElementById("years").innerHTML=years;
+document.getElementById("months").innerHTML=months;
+document.getElementById("days").innerHTML=days;
+document.getElementById("hours").innerHTML=hours;
+document.getElementById("minutes").innerHTML=minutes;
+document.getElementById("seconds").innerHTML=seconds;
+
+}
+
+setInterval(updateTimer,1000);
+
+updateTimer();
+
+for(let i=0;i<35;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"❤️":"💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*18)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+heart.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+
+</html>
